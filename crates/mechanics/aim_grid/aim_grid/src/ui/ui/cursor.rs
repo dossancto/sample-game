@@ -86,4 +86,3 @@ fn update_point_place(
     right_hand_node.top = px(right_hand_y_pixels);
     right_hand_node.left = px(right_hand_x_pixels);
 }
-

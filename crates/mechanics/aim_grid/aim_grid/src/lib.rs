@@ -6,8 +6,5 @@ pub mod ui;
 
 pub fn plugin(app: &mut App) {
     app.init_resource::<GameCellGrid>();
-    app.add_plugins((
-        moviment::plugin,
-        ui::plugin,
-    ));
+    app.add_plugins((moviment::plugin, ui::plugin));
 }

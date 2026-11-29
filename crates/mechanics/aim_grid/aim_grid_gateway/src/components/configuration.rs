@@ -14,3 +14,9 @@ impl Default for GameCellGrid {
         }
     }
 }
+
+#[derive(Component)]
+pub struct GridCell {
+    pub row: usize,
+    pub col: usize,
+}

@@ -1,15 +1,9 @@
-use aim_grid_gateway::components::configuration::GameCellGrid;
+use aim_grid_gateway::components::configuration::{GameCellGrid, GridCell};
 use bevy::prelude::*;
 use level_gateway::Screen;
 
 pub(super) fn plugin(app: &mut App) {
     app.add_systems(OnEnter(Screen::Gameplay), spawn_4x3_overlay);
-}
-
-#[derive(Component)]
-pub struct GridCell {
-    pub row: usize,
-    pub col: usize,
 }
 
 fn spawn_4x3_overlay(mut commands: Commands, grid_config: Res<GameCellGrid>) {
@@ -23,11 +17,7 @@ fn spawn_4x3_overlay(mut commands: Commands, grid_config: Res<GameCellGrid>) {
         GridTrack::fr(1.0),
     ];
 
-    let grid_rows = vec![
-        GridTrack::fr(1.0),
-        GridTrack::fr(1.0),
-        GridTrack::fr(1.0),
-    ];
+    let grid_rows = vec![GridTrack::fr(1.0), GridTrack::fr(1.0), GridTrack::fr(1.0)];
 
     commands
         .spawn(Node {
