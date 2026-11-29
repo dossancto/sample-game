@@ -17,15 +17,6 @@ fn while_walking(
 
     let is_moving = player_moving.is_some();
 
-    if is_moving {
-        bounce_controll.active = true;
-    }
-
-    if bounce_controll.active == false {
-        camera_transform.rotation = Quat::from_euler(EulerRot::YXZ, yaw, pitch, 0f32);
-        return;
-    }
-
     let height = bounce_controll.intensity;
 
     let frequency = bounce_controll.frequency;
@@ -39,15 +30,25 @@ fn while_walking(
 
     let y = height * content.sin() + range;
 
-    if is_moving == false && bounce_controll.is_peak(y) {
-        bounce_controll.active = false;
+    let new_roll = y.to_radians();
+
+    if is_moving && bounce_controll.is_peak(y) {
+        bounce_controll.active = true;
+    }
+
+    if bounce_controll.active == false {
+        camera_transform.rotation = Quat::from_euler(EulerRot::YXZ, yaw, pitch, 0f32);
+        bounce_controll.last_y = y;
         return;
     }
 
-    let new_roll = y.to_radians();
+    if is_moving == false && bounce_controll.is_peak(y) {
+        bounce_controll.active = false;
+        bounce_controll.last_y = y;
+        return;
+    }
 
     camera_transform.rotation = Quat::from_euler(EulerRot::YXZ, yaw, pitch, new_roll);
-
     bounce_controll.last_y = y;
 }
 
