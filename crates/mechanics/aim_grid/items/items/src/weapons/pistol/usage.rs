@@ -17,9 +17,9 @@ pub(super) fn plugin(app: &mut App) {
 fn debug_spawn_pistol(mut commands: Commands) {
     commands.spawn((
         PistolItem,
-        LeftArmActiveItem,
         GunItemDamage { damage: 10f32 },
     ));
+
     info!("Gun spawned");
 }
 
