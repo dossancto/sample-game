@@ -1,4 +1,4 @@
-use aim_grid_gateway::components::hand_status::{LeftHandCurrentCell, RightHandCurrentCell};
+use aim_grid_gateway::{components::hand_status::{LeftHandCurrentCell, RightHandCurrentCell}, utils::grid_point::GridPoint};
 use bevy::prelude::*;
 use bevy_enhanced_input::action::events::Start;
 use items_gateway::{
@@ -36,22 +36,7 @@ fn activate_left_arm(
 ) {
     let (shotgun, damage) = shotgun.into_inner();
 
-    let mut nearby_points = left_hand_current_cell.current_cell.nearby_points();
-
-    let mut rnd = rand::rng();
-
-    nearby_points.shuffle(&mut rnd);
-
-    for point in nearby_points.iter().take(shotgun.slugs as usize) {
-        let dmg = damage.damage * shotgun.slug_damage_reduction;
-
-        info!("With dmg: {} Nearby point: {}x{}", dmg, point.x, point.y);
-    }
-
-    info!(
-        "Shotgun Damage: {} at {}x{}",
-        damage.damage, left_hand_current_cell.current_cell.x, left_hand_current_cell.current_cell.y
-    );
+    active_gun(shotgun, damage, &left_hand_current_cell.current_cell);
 }
 
 fn activate_right_arm(
@@ -61,7 +46,11 @@ fn activate_right_arm(
 ) {
     let (shotgun, damage) = shotgun.into_inner();
 
-    let mut nearby_points = right_hand_current_cell.current_cell.nearby_points();
+    active_gun(shotgun, damage, &right_hand_current_cell.current_cell);
+}
+
+fn active_gun(shotgun: &ShotgunItem, damage: &GunItemDamage, current_cell: &GridPoint) {
+    let mut nearby_points = current_cell.nearby_points();
 
     let mut rnd = rand::rng();
 
@@ -75,8 +64,6 @@ fn activate_right_arm(
 
     info!(
         "Shotgun Damage: {} at {}x{}",
-        damage.damage,
-        right_hand_current_cell.current_cell.x,
-        right_hand_current_cell.current_cell.y
+        damage.damage, current_cell.x, current_cell.y
     );
 }
