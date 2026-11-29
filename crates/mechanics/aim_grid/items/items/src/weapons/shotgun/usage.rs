@@ -1,9 +1,7 @@
 use aim_grid_gateway::{
-    components::hand_status::{LeftHandCurrentCell, RightHandCurrentCell},
-    trigger::hit::HitCellEvent,
-    utils::grid_point::GridPoint,
+    components::{configuration::GameCellGrid, hand_status::{LeftHandCurrentCell, RightHandCurrentCell}}, trigger::hit::HitCellEvent, utils::grid_point::GridPoint,
 };
-use bevy::prelude::*;
+use bevy::{gizmos::grid, pbr::TONEMAPPING_LUT_TEXTURE_BINDING_INDEX, prelude::*};
 use bevy_enhanced_input::action::events::Start;
 use items_gateway::{
     actions::{LeftItemActivation, RightItemActivation},
@@ -38,6 +36,7 @@ fn activate_left_arm(
     shotgun: Single<(&ShotgunItem, &GunItemDamage), With<LeftArmActiveItem>>,
     left_hand_current_cell: Single<&LeftHandCurrentCell>,
     commands: Commands,
+    grid_config: Res<GameCellGrid>
 ) {
     let (shotgun, damage) = shotgun.into_inner();
 
@@ -46,6 +45,7 @@ fn activate_left_arm(
         damage,
         &left_hand_current_cell.current_cell,
         commands,
+        grid_config
     );
 }
 
@@ -54,6 +54,7 @@ fn activate_right_arm(
     shotgun: Single<(&ShotgunItem, &GunItemDamage), With<RightArmActiveItem>>,
     right_hand_current_cell: Single<&RightHandCurrentCell>,
     commands: Commands,
+    grid_config: Res<GameCellGrid>
 ) {
     let (shotgun, damage) = shotgun.into_inner();
 
@@ -62,6 +63,7 @@ fn activate_right_arm(
         damage,
         &right_hand_current_cell.current_cell,
         commands,
+        grid_config
     );
 }
 
@@ -70,8 +72,9 @@ fn active_gun(
     _damage: &GunItemDamage,
     current_cell: &GridPoint,
     mut commands: Commands,
+    grid_config: Res<GameCellGrid>
 ) {
-    let mut nearby_points = current_cell.nearby_points();
+    let mut nearby_points = current_cell.nearby_points(&grid_config);
 
     let mut rnd = rand::rng();
 

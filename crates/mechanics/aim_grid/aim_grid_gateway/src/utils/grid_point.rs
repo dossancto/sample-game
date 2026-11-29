@@ -1,5 +1,7 @@
 use bevy::platform::collections::HashSet;
 
+use crate::components::configuration::GameCellGrid;
+
 #[derive(Clone)]
 pub struct GridPoint {
     pub x: i16,
@@ -17,19 +19,19 @@ impl GridPoint {
         GridPoint { x, y }
     }
 
-    pub fn add(&self, other: &GridPoint) -> GridPoint {
+    pub fn add(&self, other: &GridPoint, config: &GameCellGrid) -> GridPoint {
         GridPoint {
-            x: (self.x + other.x).clamp(0, 10),
-            y: (self.y + other.y).clamp(0, 10),
+            x: (self.x + other.x).clamp(0, config.width as i16 - 1),
+            y: (self.y + other.y).clamp(0, config.height as i16 - 1),
         }
     }
 
-    pub fn nearby_points(&self) -> Vec<GridPoint> {
+    pub fn nearby_points(&self, config: &GameCellGrid) -> Vec<GridPoint> {
         let nearby = vec![
-            self.add(&GridPoint::new(-1, 0)),
-            self.add(&GridPoint::new(0, -1)),
-            self.add(&GridPoint::new(1, 0)),
-            self.add(&GridPoint::new(0, 1)),
+            self.add(&GridPoint::new(-1, 0), config),
+            self.add(&GridPoint::new(0, -1), config),
+            self.add(&GridPoint::new(1, 0), config),
+            self.add(&GridPoint::new(0, 1), config),
         ];
 
         let mut seen = HashSet::new();
@@ -49,8 +51,9 @@ mod tests {
     #[test]
     fn nearby_points_are_deduplicated_at_origin() {
         let origin_point = GridPoint::new(0, 0);
+        let config = GameCellGrid::default();
 
-        let nearby = origin_point.nearby_points();
+        let nearby = origin_point.nearby_points(&config);
 
         assert_eq!(nearby.len(), 3);
 
@@ -66,8 +69,9 @@ mod tests {
     #[test]
     fn it_works() {
         let origin_point = GridPoint::new(2, 1);
+        let config = GameCellGrid::default();
 
-        let nearby = origin_point.nearby_points();
+        let nearby = origin_point.nearby_points(&config);
 
         assert_eq!(nearby[0].x, 1);
         assert_eq!(nearby[0].y, 1);
