@@ -3877,10 +3877,21 @@ dependencies = [
 [[package]]
 name = "items"
 version = "0.1.0"
+dependencies = [
+ "aim_grid_gateway",
+ "bevy",
+ "bevy_enhanced_input",
+ "items_gateway",
+ "level_gateway",
+]
 
 [[package]]
 name = "items_gateway"
 version = "0.1.0"
+dependencies = [
+ "bevy",
+ "bevy_enhanced_input",
+]
 
 [[package]]
 name = "itertools"
@@ -4025,6 +4036,7 @@ dependencies = [
  "bevy_ahoy",
  "bevy_enhanced_input",
  "interaction_gateway",
+ "items_gateway",
  "player_gateway",
 ]
 
@@ -4316,6 +4328,8 @@ dependencies = [
  "bevy_trenchbroom",
  "interaction",
  "interaction_gateway",
+ "items",
+ "items_gateway",
  "keybinds",
  "level",
  "level_gateway",

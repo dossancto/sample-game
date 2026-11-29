@@ -51,6 +51,9 @@ menus_gateway = { path = "./crates/menus/menus_gateway" }
 aim_grid = { path = "./crates/mechanics/aim_grid/aim_grid" }
 aim_grid_gateway = { path = "./crates/mechanics/aim_grid/aim_grid_gateway" }
 
+items = { path = "./crates/mechanics/aim_grid/items/items" }
+items_gateway = { path = "./crates/mechanics/aim_grid/items/items_gateway" }
+
 [workspace.lints.clippy]
 
 # Bevy supplies arguments to systems via dependency injection, so it's natural for systems to

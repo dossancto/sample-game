@@ -6,6 +6,7 @@ use bevy::prelude::*;
 use bevy_enhanced_input::prelude::*;
 
 use interaction_gateway::actions::InteractionAction;
+use items_gateway::actions::LeftItemActivation;
 use player_gateway::{Player, actions::PlayerMoveFoward};
 
 pub(super) fn plugin(app: &mut App) {
@@ -82,6 +83,11 @@ fn setup_player_actions(on: On<Add, Player>, mut commands: Commands) {
         (
             Action::<MoveRightHandToRight>::new(),
             bindings![KeyCode::KeyL ]
+        ),
+
+        (
+            Action::<LeftItemActivation>::new(),
+            bindings![KeyCode::KeyF ]
         ),
     ]));
 }

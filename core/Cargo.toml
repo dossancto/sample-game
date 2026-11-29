@@ -33,6 +33,9 @@ menus.workspace = true
 money.workspace = true
 money_gateway.workspace = true
 
+items.workspace = true
+items_gateway.workspace = true
+
 aim_grid.workspace = true
 
 [lints]
