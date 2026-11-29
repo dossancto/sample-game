@@ -1,5 +1,6 @@
 use bevy::platform::collections::HashSet;
 
+#[derive(Clone)]
 pub struct GridPoint {
     pub x: i16,
     pub y: i16,

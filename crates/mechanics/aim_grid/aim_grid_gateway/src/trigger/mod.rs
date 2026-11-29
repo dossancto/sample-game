@@ -1,5 +1,7 @@
 use bevy::prelude::*;
 
+pub mod hit;
+
 use crate::utils::grid_point::GridPoint;
 
 #[derive(Event)]

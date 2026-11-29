@@ -40,7 +40,7 @@ fn spawn_4x3_overlay(mut commands: Commands, grid_config: Res<GameCellGrid>) {
                             align_items: AlignItems::Center,
                             ..default()
                         },
-                        BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.25)),
+                        BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.)),
                         BorderColor::all(Color::srgba(1.0, 1.0, 1.0, 0.05)),
                         GridCell { row, col },
                     ));
