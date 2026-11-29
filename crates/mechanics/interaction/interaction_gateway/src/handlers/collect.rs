@@ -25,7 +25,6 @@ impl<E> InteractionEnd<E> {
     }
 }
 
-
 pub(crate) fn interact_with_item<T: CanInteract>(
     on: On<TriggerInteraction>,
     mut commands: Commands,

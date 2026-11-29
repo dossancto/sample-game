@@ -15,4 +15,3 @@ pub struct InteractionSourceCamera;
 pub struct InterationConfiguration {
     pub interaction_distance: f32,
 }
-

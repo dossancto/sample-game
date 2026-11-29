@@ -14,9 +14,7 @@ pub(super) fn plugin(app: &mut App) {
 
 #[point_class(
     base(Transform, Visibility),
-    model(
-        "models/darkmod/fireplace/burntwood.gltf"
-    )
+    model("models/darkmod/fireplace/burntwood.gltf")
 )]
 #[derive(Clone)]
 #[reflect(Component)]
@@ -28,8 +26,6 @@ impl CanInteract for BurningLogs {}
 fn add_behavior(on: On<Add, BurningLogs>, mut commands: Commands) {
     commands.entity(on.entity).insert_if_new((
         Interactable { ..default() },
-        CollectableMoney {
-            value: 1f64,
-        },
+        CollectableMoney { value: 1f64 },
     ));
 }

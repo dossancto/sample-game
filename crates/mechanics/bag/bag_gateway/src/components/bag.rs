@@ -32,17 +32,16 @@ impl Bag {
         new_mass <= self.max_mass
     }
 
-    pub fn add(&mut self, volume: f64, mass: f64)  {
+    pub fn add(&mut self, volume: f64, mass: f64) {
         let new_volume = self.current_volume + volume;
         let new_mass = self.current_mass + mass;
 
         if new_volume > self.max_volume || new_mass > self.max_mass {
-            return ;
+            return;
         }
 
         self.current_mass = new_mass;
         self.current_volume = new_volume;
-
     }
 
     pub fn add_collectable_item(&mut self, item: &CollectableItemStats) {

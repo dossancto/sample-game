@@ -61,7 +61,6 @@ fn cancel_interaction(
     mut commands: Commands,
 ) {
     for (entity, interacting, locked, interactable) in interactables_q.iter() {
-
         if locked.is_some() {
             commands.entity(entity).remove::<InteractionLocked>();
         }

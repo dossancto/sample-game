@@ -1,2 +1,2 @@
-pub mod collectable_item;
 pub mod bag;
+pub mod collectable_item;

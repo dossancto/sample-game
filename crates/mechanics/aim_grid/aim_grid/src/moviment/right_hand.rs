@@ -1,6 +1,6 @@
 use aim_grid_gateway::{
     actions::cell_moviments::{
-        MoveRightHandToDown, MoveRightHandToRight, MoveRightHandToLeft, MoveRightHandToUp,
+        MoveRightHandToDown, MoveRightHandToLeft, MoveRightHandToRight, MoveRightHandToUp,
     },
     trigger::MoveRightHandPosition,
     utils::grid_point::GridPoint,

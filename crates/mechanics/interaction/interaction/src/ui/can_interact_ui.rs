@@ -1,5 +1,7 @@
 use bevy::prelude::*;
-use interaction_gateway::{configurations::player::InteractionSourceCamera, extensions::add_interactable::{ReadyForInteract}};
+use interaction_gateway::{
+    configurations::player::InteractionSourceCamera, extensions::add_interactable::ReadyForInteract,
+};
 
 pub(super) fn plugin(app: &mut App) {
     app.add_observer(setup_can_interact_ui);

@@ -2,7 +2,9 @@ use aim_grid_gateway::components::hand_status::{LeftHandCurrentCell, RightHandCu
 use bevy::prelude::*;
 use bevy_enhanced_input::action::events::Start;
 use items_gateway::{
-    actions::{LeftItemActivation, RightItemActivation}, components::{LeftArmActiveItem, RightArmActiveItem}, items::weapons::{guns_stats::GunItemDamage, shotgun::ShotgunItem},
+    actions::{LeftItemActivation, RightItemActivation},
+    components::{LeftArmActiveItem, RightArmActiveItem},
+    items::weapons::{guns_stats::GunItemDamage, shotgun::ShotgunItem},
 };
 use level_gateway::Screen;
 use rand::seq::SliceRandom;
@@ -73,6 +75,8 @@ fn activate_right_arm(
 
     info!(
         "Shotgun Damage: {} at {}x{}",
-        damage.damage, right_hand_current_cell.current_cell.x, right_hand_current_cell.current_cell.y
+        damage.damage,
+        right_hand_current_cell.current_cell.x,
+        right_hand_current_cell.current_cell.y
     );
 }

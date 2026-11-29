@@ -81,11 +81,7 @@ fn background_color(kind: ToastKind) -> Color {
     }
 }
 
-fn tick_toasts(
-    time: Res<Time>,
-    mut commands: Commands,
-    mut toasts: Query<(Entity, &mut Toast)>,
-) {
+fn tick_toasts(time: Res<Time>, mut commands: Commands, mut toasts: Query<(Entity, &mut Toast)>) {
     for (entity, mut toast) in &mut toasts {
         toast.lifetime.tick(time.delta());
 

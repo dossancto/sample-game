@@ -1,10 +1,10 @@
 use bevy::prelude::*;
 
 pub mod camera;
+pub mod crosshair;
 pub mod cursor;
 pub mod features;
 pub mod moviment;
-pub mod crosshair;
 
 pub fn plugin(app: &mut App) {
     app.add_plugins((

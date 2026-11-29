@@ -27,7 +27,8 @@ fn setup_can_bag_content(_on: On<Add, Bag>, mut commands: Commands) {
         },
     ));
 
-    commands.spawn(( Name::new("Bag Content mass Text"),
+    commands.spawn((
+        Name::new("Bag Content mass Text"),
         Text::new(""),
         BagContentMassText,
         Node {
@@ -59,10 +60,7 @@ fn update_content(
     volume_text: Single<&mut Text, (With<BagContentVolumeText>, Without<BagContentMassText>)>,
     mass_text: Single<&mut Text, (With<BagContentMassText>, Without<BagContentVolumeText>)>,
 ) {
-    let volume = format!(
-        "Volume: {:.2}/{:.2}",
-        bag.current_volume, bag.max_volume
-    );
+    let volume = format!("Volume: {:.2}/{:.2}", bag.current_volume, bag.max_volume);
 
     let mass = format!("Mass: {:.2}/{:.2}", bag.current_mass, bag.max_mass);
 
