@@ -26,6 +26,7 @@ fn main() {
             menus::plugin,
             money::plugin,
             aim_grid::plugin,
+            inventory::plugin,
         ))
         .insert_resource(ClearColor(tailwind::SKY_800.into()))
         .add_systems(Startup, setup)

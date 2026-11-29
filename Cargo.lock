@@ -1518,7 +1518,7 @@ dependencies = [
  "foldhash 0.2.0",
  "glam 0.32.1",
  "indexmap",
- "inventory",
+ "inventory 0.3.25",
  "petgraph",
  "serde",
  "smallvec",
@@ -3856,11 +3856,25 @@ dependencies = [
 
 [[package]]
 name = "inventory"
+version = "0.1.0"
+dependencies = [
+ "bevy",
+]
+
+[[package]]
+name = "inventory"
 version = "0.3.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6928282826c822ad91bf1c9a1cb90a30ba1c26770749929b4656cd6be829cd7c"
 dependencies = [
  "rustversion",
+]
+
+[[package]]
+name = "inventory_gateway"
+version = "0.1.0"
+dependencies = [
+ "bevy",
 ]
 
 [[package]]
@@ -4316,6 +4330,7 @@ dependencies = [
  "bevy_trenchbroom",
  "interaction",
  "interaction_gateway",
+ "inventory 0.1.0",
  "keybinds",
  "level",
  "level_gateway",
