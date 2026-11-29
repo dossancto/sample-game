@@ -18,6 +18,10 @@ impl GridCellHitAnimation {
             timer: Timer::from_seconds(duration, TimerMode::Once),
         }
     }
+
+    pub fn reset(&mut self) {
+        self.timer.reset();
+    }
 }
 
 impl Default for GridCellHitAnimation {
@@ -28,10 +32,10 @@ impl Default for GridCellHitAnimation {
 
 fn grid_react_to_shot(
     on: On<HitCellEvent>,
-    cells: Query<(Entity, &GridCell, Option<&mut GridCellHitAnimation>)>,
+    mut cells: Query<(Entity, &GridCell, Option<&mut GridCellHitAnimation>)>,
     mut commands: Commands,
 ) {
-    let target_cell = cells.iter().find(|cell| {
+    let target_cell = cells.iter_mut().find(|cell| {
         cell.1.row == on.grid_point.y as usize && cell.1.col == on.grid_point.x as usize
     });
 
@@ -43,8 +47,8 @@ fn grid_react_to_shot(
         return;
     };
 
-    if let Some(_anim) = animation {
-        // TODO: Reset the timer
+    if let Some(mut anim) = animation {
+        anim.reset();
     } else {
         commands
             .entity(entity)
