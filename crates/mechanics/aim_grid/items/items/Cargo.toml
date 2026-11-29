@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 bevy.workspace = true
 bevy_enhanced_input.workspace = true
+rand.workspace = true
 
 items_gateway.workspace = true
 

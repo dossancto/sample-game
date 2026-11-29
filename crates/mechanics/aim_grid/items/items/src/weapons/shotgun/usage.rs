@@ -7,6 +7,7 @@ use items_gateway::{
     items::weapons::{guns_stats::GunItemDamage, shotgun::ShotgunItem},
 };
 use level_gateway::Screen;
+use rand::seq::SliceRandom;
 
 pub(super) fn plugin(app: &mut App) {
     app.add_observer(activate_left_arm);
@@ -18,7 +19,7 @@ fn debug_spawn(mut commands: Commands) {
     commands.spawn((
         ShotgunItem {
             slugs: 2,
-            slug_damage_reduction: 0.5,
+            slug_damage_reduction: 0.3,
         },
         LeftArmActiveItem,
         GunItemDamage { damage: 10f32 },
@@ -34,9 +35,13 @@ fn activate_left_arm(
 ) {
     let (shotgun, damage) = shotgun.into_inner();
 
-    let nearby_points = left_hand_current_cell.current_cell.nearby_points();
+    let mut nearby_points = left_hand_current_cell.current_cell.nearby_points();
 
-    for point in nearby_points {
+    let mut rnd = rand::rng();
+
+    nearby_points.shuffle(&mut rnd);
+
+    for point in nearby_points.iter().take(shotgun.slugs as usize) {
         let dmg = damage.damage * shotgun.slug_damage_reduction;
 
         info!("With dmg: {} Nearby point: {}x{}", dmg, point.x, point.y);
