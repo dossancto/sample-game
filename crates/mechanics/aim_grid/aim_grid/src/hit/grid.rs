@@ -66,12 +66,21 @@ fn process_animation(
 
         animation.timer.tick(time.delta());
 
-        let remaining = animation.timer.fraction_remaining().clamp(0., 0.5);
+        let remaining = animation.timer.fraction_remaining();
 
-        background.0 = Color::srgba(1.0, 0.0, 0.0, remaining);
+        let smoothed = parametric(remaining);
+
+        background.0 = Color::srgba(1.0, 0.0, 0.0, smoothed.clamp(0., 0.5));
 
         if animation.timer.is_finished() {
             commands.entity(entity).remove::<GridCellHitAnimation>();
+            background.0 = Color::srgba(1.0, 0.0, 0.0, 0.);
         }
     }
+}
+
+fn parametric(t: f32) -> f32 {
+    let sqr = t * t;
+
+    sqr / (2.0 * (sqr - t) + 1.)
 }
