@@ -1,4 +1,8 @@
-use aim_grid_gateway::components::hand_status::{LeftHandCurrentCell, RightHandCurrentCell};
+use aim_grid_gateway::{
+    components::hand_status::{LeftHandCurrentCell, RightHandCurrentCell},
+    trigger::hit::HitCellEvent,
+    utils::grid_point::GridPoint,
+};
 use bevy::prelude::*;
 use bevy_enhanced_input::action::events::Start;
 use items_gateway::{
@@ -29,26 +33,26 @@ fn activate_left_arm(
     _on: On<Start<LeftItemActivation>>,
     pistol: Single<(&PistolItem, &GunItemDamage), With<LeftArmActiveItem>>,
     left_hand_current_cell: Single<&LeftHandCurrentCell>,
+    commands: Commands,
 ) {
     let (_pistol, damage) = pistol.into_inner();
 
-    info!(
-        "Damage: {} at {}x{}",
-        damage.damage, left_hand_current_cell.current_cell.x, left_hand_current_cell.current_cell.y
-    );
+    active_gun(damage, &left_hand_current_cell.current_cell, commands);
 }
 
 fn activate_right_arm(
     _on: On<Start<RightItemActivation>>,
     pistol: Single<(&PistolItem, &GunItemDamage), With<RightArmActiveItem>>,
     right_hand_current_cell: Single<&RightHandCurrentCell>,
+    commands: Commands,
 ) {
     let (_pistol, damage) = pistol.into_inner();
 
-    info!(
-        "Damage: {} at {}x{}",
-        damage.damage,
-        right_hand_current_cell.current_cell.x,
-        right_hand_current_cell.current_cell.y
-    );
+    active_gun(damage, &right_hand_current_cell.current_cell, commands);
+}
+
+fn active_gun(_damage: &GunItemDamage, current_cell: &GridPoint, mut commands: Commands) {
+    commands.trigger(HitCellEvent {
+        grid_point: current_cell.clone(),
+    });
 }

@@ -35,13 +35,13 @@ fn spawn_4x3_overlay(mut commands: Commands, grid_config: Res<GameCellGrid>) {
                         Node {
                             width: percent(100.0),
                             height: percent(100.0),
-                            border: UiRect::all(px(0.6)),
+                            border: UiRect::all(px(0.5)),
                             justify_content: JustifyContent::Center,
                             align_items: AlignItems::Center,
                             ..default()
                         },
                         BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.)),
-                        BorderColor::all(Color::srgba(1.0, 1.0, 1.0, 0.05)),
+                        BorderColor::all(Color::srgba(1.0, 1.0, 1.0, 0.03)),
                         GridCell { row, col },
                     ));
                 }
