@@ -1,9 +1,13 @@
+use aim_grid_gateway::components::configuration::GameCellGrid;
 use bevy::prelude::*;
 
-pub mod debug;
 pub mod moviment;
 pub mod ui;
 
 pub fn plugin(app: &mut App) {
-    app.add_plugins((moviment::plugin, debug::plugin, ui::plugin));
+    app.init_resource::<GameCellGrid>();
+    app.add_plugins((
+        moviment::plugin,
+        ui::plugin,
+    ));
 }

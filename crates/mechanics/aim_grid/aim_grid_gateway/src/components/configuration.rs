@@ -1,6 +1,6 @@
 use bevy::prelude::*;
 
-#[derive(Component)]
+#[derive(Resource)]
 pub struct GameCellGrid {
     pub width: u8,
     pub height: u8,
