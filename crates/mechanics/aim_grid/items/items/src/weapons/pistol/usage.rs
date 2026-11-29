@@ -1,15 +1,16 @@
-use aim_grid_gateway::components::hand_status::LeftHandCurrentCell;
+use aim_grid_gateway::components::hand_status::{LeftHandCurrentCell, RightHandCurrentCell};
 use bevy::prelude::*;
 use bevy_enhanced_input::action::events::Start;
 use items_gateway::{
-    actions::LeftItemActivation,
-    components::LeftArmActiveItem,
+    actions::{LeftItemActivation, RightItemActivation},
+    components::{LeftArmActiveItem, RightArmActiveItem},
     items::weapons::{guns_stats::GunItemDamage, pistol::PistolItem},
 };
 use level_gateway::Screen;
 
 pub(super) fn plugin(app: &mut App) {
     app.add_observer(activate_left_arm);
+    app.add_observer(activate_right_arm);
 
     app.add_systems(OnEnter(Screen::Gameplay), debug_spawn_pistol);
 }
@@ -17,7 +18,7 @@ pub(super) fn plugin(app: &mut App) {
 fn debug_spawn_pistol(mut commands: Commands) {
     commands.spawn((
         PistolItem,
-        // LeftArmActiveItem,
+        RightArmActiveItem,
         GunItemDamage { damage: 10f32 },
     ));
 
@@ -34,5 +35,20 @@ fn activate_left_arm(
     info!(
         "Damage: {} at {}x{}",
         damage.damage, left_hand_current_cell.current_cell.x, left_hand_current_cell.current_cell.y
+    );
+}
+
+fn activate_right_arm(
+    _on: On<Start<RightItemActivation>>,
+    pistol: Single<(&PistolItem, &GunItemDamage), With<RightArmActiveItem>>,
+    right_hand_current_cell: Single<&RightHandCurrentCell>,
+) {
+    let (_pistol, damage) = pistol.into_inner();
+
+    info!(
+        "Damage: {} at {}x{}",
+        damage.damage,
+        right_hand_current_cell.current_cell.x,
+        right_hand_current_cell.current_cell.y
     );
 }
