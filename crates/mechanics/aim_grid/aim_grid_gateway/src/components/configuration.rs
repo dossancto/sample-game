@@ -9,8 +9,8 @@ pub struct GameCellGrid {
 impl Default for GameCellGrid {
     fn default() -> Self {
         Self {
-            width: 4,
-            height: 3,
+            width: 5,
+            height: 4,
         }
     }
 }

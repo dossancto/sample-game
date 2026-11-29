@@ -10,14 +10,9 @@ fn spawn_4x3_overlay(mut commands: Commands, grid_config: Res<GameCellGrid>) {
     let width_percent = 100.0 / grid_config.width as f32;
     let height_percent = 100.0 / grid_config.height as f32;
 
-    let grid_columns = vec![
-        GridTrack::fr(1.0),
-        GridTrack::fr(1.0),
-        GridTrack::fr(1.0),
-        GridTrack::fr(1.0),
-    ];
+    let grid_columns = vec![GridTrack::fr(1.0); grid_config.width as usize];
 
-    let grid_rows = vec![GridTrack::fr(1.0), GridTrack::fr(1.0), GridTrack::fr(1.0)];
+    let grid_rows = vec![GridTrack::fr(1.0); grid_config.height as usize];
 
     commands
         .spawn(Node {

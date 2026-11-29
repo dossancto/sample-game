@@ -1,4 +1,4 @@
-use aim_grid_gateway::components::hand_status::{LeftHandCurrentCell, RightHandCurrentCell};
+use aim_grid_gateway::components::{configuration::GameCellGrid, hand_status::{LeftHandCurrentCell, RightHandCurrentCell}};
 use bevy::{prelude::*, window::PrimaryWindow};
 use level_gateway::Screen;
 
@@ -57,10 +57,10 @@ fn update_point_place(
             Without<SelectedLeftHandGridIndicatorText>,
         ),
     >,
+    grid_config: Res<GameCellGrid>,
 ) {
-    // TODO: Move that to a Configuration Resource.
-    let max_x_grid = 4f32;
-    let max_y_grid = 3f32;
+    let max_x_grid = grid_config.width as f32;
+    let max_y_grid = grid_config.height as f32;
 
     let width = window.width();
     let height = window.height();
