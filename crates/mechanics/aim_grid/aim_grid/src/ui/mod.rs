@@ -1,7 +1,7 @@
 use bevy::prelude::*;
 
-pub mod grid;
+pub mod ui;
 
 pub(super) fn plugin(app: &mut App) {
-    app.add_plugins((grid::plugin,));
+    app.add_plugins((ui::plugin,));
 }
