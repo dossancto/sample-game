@@ -1,4 +1,8 @@
-use aim_grid_gateway::{components::hand_status::{LeftHandCurrentCell, RightHandCurrentCell}, utils::grid_point::GridPoint};
+use aim_grid_gateway::{
+    components::hand_status::{LeftHandCurrentCell, RightHandCurrentCell},
+    trigger::hit::HitCellEvent,
+    utils::grid_point::GridPoint,
+};
 use bevy::prelude::*;
 use bevy_enhanced_input::action::events::Start;
 use items_gateway::{
@@ -33,23 +37,40 @@ fn activate_left_arm(
     _on: On<Start<LeftItemActivation>>,
     shotgun: Single<(&ShotgunItem, &GunItemDamage), With<LeftArmActiveItem>>,
     left_hand_current_cell: Single<&LeftHandCurrentCell>,
+    commands: Commands,
 ) {
     let (shotgun, damage) = shotgun.into_inner();
 
-    active_gun(shotgun, damage, &left_hand_current_cell.current_cell);
+    active_gun(
+        shotgun,
+        damage,
+        &left_hand_current_cell.current_cell,
+        commands,
+    );
 }
 
 fn activate_right_arm(
     _on: On<Start<RightItemActivation>>,
     shotgun: Single<(&ShotgunItem, &GunItemDamage), With<RightArmActiveItem>>,
     right_hand_current_cell: Single<&RightHandCurrentCell>,
+    commands: Commands,
 ) {
     let (shotgun, damage) = shotgun.into_inner();
 
-    active_gun(shotgun, damage, &right_hand_current_cell.current_cell);
+    active_gun(
+        shotgun,
+        damage,
+        &right_hand_current_cell.current_cell,
+        commands,
+    );
 }
 
-fn active_gun(shotgun: &ShotgunItem, damage: &GunItemDamage, current_cell: &GridPoint) {
+fn active_gun(
+    shotgun: &ShotgunItem,
+    _damage: &GunItemDamage,
+    current_cell: &GridPoint,
+    mut commands: Commands,
+) {
     let mut nearby_points = current_cell.nearby_points();
 
     let mut rnd = rand::rng();
@@ -57,13 +78,14 @@ fn active_gun(shotgun: &ShotgunItem, damage: &GunItemDamage, current_cell: &Grid
     nearby_points.shuffle(&mut rnd);
 
     for point in nearby_points.iter().take(shotgun.slugs as usize) {
-        let dmg = damage.damage * shotgun.slug_damage_reduction;
+        // let dmg = damage.damage * shotgun.slug_damage_reduction;
 
-        info!("With dmg: {} Nearby point: {}x{}", dmg, point.x, point.y);
+        commands.trigger(HitCellEvent {
+            grid_point: point.clone(),
+        });
     }
 
-    info!(
-        "Shotgun Damage: {} at {}x{}",
-        damage.damage, current_cell.x, current_cell.y
-    );
+    commands.trigger(HitCellEvent {
+        grid_point: current_cell.clone(),
+    });
 }
