@@ -20,6 +20,6 @@ fn spawn_character_controller(on: On<Add, Player>, mut commands: Commands) {
         RigidBody::Kinematic,
         Collider::cylinder(0.7, 1.8),
         CollisionLayers::new([CollisionLayer::Character], LayerMask::ALL),
-        Transform::from_xyz(0.0, 20.0, 0.0),
+        Transform::from_xyz(0.0, 5.0, 0.0),
     ));
 }
