@@ -32,7 +32,7 @@ fn while_walking(
 
     let new_roll = y.to_radians();
 
-    if is_moving && bounce_controll.is_peak(y) {
+    if is_moving && bounce_controll.cross_baseline(y) {
         bounce_controll.active = true;
     }
 
@@ -42,7 +42,7 @@ fn while_walking(
         return;
     }
 
-    if is_moving == false && bounce_controll.is_peak(y) {
+    if is_moving == false && bounce_controll.cross_baseline(y) {
         bounce_controll.active = false;
         bounce_controll.last_y = y;
         return;
@@ -62,7 +62,7 @@ pub struct CameraBounce {
 }
 
 impl CameraBounce {
-    pub fn is_peak(self: &Self, current_y: f32) -> bool {
+    pub fn cross_baseline(self: &Self, current_y: f32) -> bool {
         let was_positive = self.last_y.is_sign_positive();
         let still_positive = current_y.is_sign_positive();
 
