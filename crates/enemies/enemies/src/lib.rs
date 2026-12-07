@@ -1,3 +1,7 @@
 use bevy::prelude::*;
 
-pub fn plugin(app: &mut App) {}
+pub mod spawn;
+
+pub fn plugin(app: &mut App) {
+    app.add_plugins((spawn::plugin,));
+}

@@ -2953,12 +2953,17 @@ dependencies = [
 name = "enemies"
 version = "0.1.0"
 dependencies = [
+ "aim_grid_gateway",
  "bevy",
 ]
 
 [[package]]
 name = "enemies_gateway"
 version = "0.1.0"
+dependencies = [
+ "aim_grid_gateway",
+ "bevy",
+]
 
 [[package]]
 name = "enumflags2"
