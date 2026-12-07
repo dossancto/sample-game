@@ -2950,6 +2950,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "enemies"
+version = "0.1.0"
+dependencies = [
+ "bevy",
+]
+
+[[package]]
+name = "enemies_gateway"
+version = "0.1.0"
+
+[[package]]
 name = "enumflags2"
 version = "0.7.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4327,6 +4338,8 @@ dependencies = [
  "bevy_ahoy",
  "bevy_skein",
  "bevy_trenchbroom",
+ "enemies",
+ "enemies_gateway",
  "interaction",
  "interaction_gateway",
  "items",

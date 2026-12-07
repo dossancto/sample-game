@@ -27,6 +27,7 @@ fn main() {
             money::plugin,
             items::plugin,
             aim_grid::plugin,
+            enemies::plugin,
         ))
         .insert_resource(ClearColor(tailwind::SKY_800.into()))
         .add_systems(Startup, setup)
