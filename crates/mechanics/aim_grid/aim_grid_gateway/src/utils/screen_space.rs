@@ -23,7 +23,7 @@ impl ScreenCalc {
     pub fn new(window: &Window, grid_config: &GameCellGrid) -> Self {
         Self {
             window_width: window.width(),
-            window_height: window.width(),
+            window_height: window.height(),
 
             max_x_grid: grid_config.width as f32,
             max_y_grid: grid_config.height as f32,
