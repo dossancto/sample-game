@@ -1,4 +1,10 @@
-use aim_grid_gateway::components::{configuration::GameCellGrid, hand_status::{LeftHandCurrentCell, RightHandCurrentCell}};
+use aim_grid_gateway::{
+    components::{
+        configuration::GameCellGrid,
+        hand_status::{LeftHandCurrentCell, RightHandCurrentCell},
+    },
+    utils::screen_space::ScreenCalc,
+};
 use bevy::{prelude::*, window::PrimaryWindow};
 use level_gateway::Screen;
 
@@ -59,30 +65,17 @@ fn update_point_place(
     >,
     grid_config: Res<GameCellGrid>,
 ) {
-    let max_x_grid = grid_config.width as f32;
-    let max_y_grid = grid_config.height as f32;
+    let screen = ScreenCalc::new(
+        window.into_inner(),
+        grid_config.into_inner()
+    );
 
-    let width = window.width();
-    let height = window.height();
+    let left_hand = screen.calc_position_on_screen(&left_hand_current_cell.current_cell);
+    let right_hand = screen.calc_position_on_screen(&right_hand_current_cell.current_cell);
 
-    let cell_width = width / max_x_grid;
-    let cell_height = height / max_y_grid;
+    left_hand_node.top = px(left_hand.y);
+    left_hand_node.left = px(left_hand.x);
 
-    let left_hand_x_offset = cell_width * left_hand_current_cell.current_cell.x as f32;
-    let left_hand_y_offset = cell_height * left_hand_current_cell.current_cell.y as f32;
-
-    let left_hand_x_pixels = left_hand_x_offset + (cell_width / 2.);
-    let left_hand_y_pixels = left_hand_y_offset + (cell_height / 2.);
-
-    left_hand_node.top = px(left_hand_y_pixels);
-    left_hand_node.left = px(left_hand_x_pixels);
-
-    let right_hand_x_offset = cell_width * right_hand_current_cell.current_cell.x as f32;
-    let right_hand_y_offset = cell_height * right_hand_current_cell.current_cell.y as f32;
-
-    let right_hand_x_pixels = right_hand_x_offset + (cell_width / 2.);
-    let right_hand_y_pixels = right_hand_y_offset + (cell_height / 2.);
-
-    right_hand_node.top = px(right_hand_y_pixels);
-    right_hand_node.left = px(right_hand_x_pixels);
+    right_hand_node.top = px(right_hand.y);
+    right_hand_node.left = px(right_hand.x);
 }
