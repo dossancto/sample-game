@@ -65,10 +65,7 @@ fn update_point_place(
     >,
     grid_config: Res<GameCellGrid>,
 ) {
-    let screen = ScreenCalc::new(
-        window.into_inner(),
-        grid_config.into_inner()
-    );
+    let screen = ScreenCalc::new(window.into_inner(), grid_config.into_inner());
 
     let left_hand = screen.calc_position_on_screen(&left_hand_current_cell.current_cell);
     let right_hand = screen.calc_position_on_screen(&right_hand_current_cell.current_cell);

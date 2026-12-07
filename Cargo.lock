@@ -2955,6 +2955,8 @@ version = "0.1.0"
 dependencies = [
  "aim_grid_gateway",
  "bevy",
+ "enemies_gateway",
+ "level_gateway",
 ]
 
 [[package]]
