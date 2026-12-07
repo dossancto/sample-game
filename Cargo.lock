@@ -2958,6 +2958,7 @@ dependencies = [
  "enemies_gateway",
  "general",
  "level_gateway",
+ "rand",
 ]
 
 [[package]]

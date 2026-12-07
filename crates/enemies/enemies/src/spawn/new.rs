@@ -1,6 +1,6 @@
 use bevy::prelude::*;
 use enemies_gateway::{
-    enemy::{Enemy, EnemyPosition},
+    enemy::{Enemy, EnemyPosition, types::runaway::EnemyRunAway},
     spawn::SpawnEnemyAtGridPoint,
 };
 use general::components::health::Health;
@@ -18,6 +18,7 @@ fn handle_spawn_enemies(on: On<SpawnEnemyAtGridPoint>, mut commands: Commands) {
         Name::new("Enemy"),
         Text::new("O"),
         Health::new(50.),
+        EnemyRunAway::default(),
         Node {
             position_type: PositionType::Absolute,
             ..default()
