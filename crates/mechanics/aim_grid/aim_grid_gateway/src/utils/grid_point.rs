@@ -42,6 +42,10 @@ impl GridPoint {
             .filter(|point| self.x != point.x || self.y != point.y)
             .collect()
     }
+
+    pub fn equal(&self, other: &GridPoint) -> bool {
+        self.x == other.x && self.y == other.y
+    }
 }
 
 #[cfg(test)]

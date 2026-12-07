@@ -2956,6 +2956,7 @@ dependencies = [
  "aim_grid_gateway",
  "bevy",
  "enemies_gateway",
+ "general",
  "level_gateway",
 ]
 
@@ -3232,6 +3233,13 @@ dependencies = [
  "futures-task",
  "pin-project-lite",
  "slab",
+]
+
+[[package]]
+name = "general"
+version = "0.1.0"
+dependencies = [
+ "bevy",
 ]
 
 [[package]]

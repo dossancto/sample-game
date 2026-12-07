@@ -1,7 +1,7 @@
 use aim_grid_gateway::{
     components::{configuration::GameCellGrid, hand_status::{LeftHandCurrentCell, RightHandCurrentCell}}, trigger::hit::HitCellEvent, utils::grid_point::GridPoint,
 };
-use bevy::{gizmos::grid, pbr::TONEMAPPING_LUT_TEXTURE_BINDING_INDEX, prelude::*};
+use bevy::prelude::*;
 use bevy_enhanced_input::action::events::Start;
 use items_gateway::{
     actions::{LeftItemActivation, RightItemActivation},
@@ -69,7 +69,7 @@ fn activate_right_arm(
 
 fn active_gun(
     shotgun: &ShotgunItem,
-    _damage: &GunItemDamage,
+    gun_damage: &GunItemDamage,
     current_cell: &GridPoint,
     mut commands: Commands,
     grid_config: Res<GameCellGrid>
@@ -81,14 +81,16 @@ fn active_gun(
     nearby_points.shuffle(&mut rnd);
 
     for point in nearby_points.iter().take(shotgun.slugs as usize) {
-        // let dmg = damage.damage * shotgun.slug_damage_reduction;
+        let dmg = gun_damage.damage * shotgun.slug_damage_reduction;
 
         commands.trigger(HitCellEvent {
             grid_point: point.clone(),
+            damage: dmg
         });
     }
 
     commands.trigger(HitCellEvent {
         grid_point: current_cell.clone(),
+        damage: gun_damage.damage
     });
 }

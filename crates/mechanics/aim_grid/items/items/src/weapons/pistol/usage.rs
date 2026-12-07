@@ -51,8 +51,9 @@ fn activate_right_arm(
     active_gun(damage, &right_hand_current_cell.current_cell, commands);
 }
 
-fn active_gun(_damage: &GunItemDamage, current_cell: &GridPoint, mut commands: Commands) {
+fn active_gun(gun_damage: &GunItemDamage, current_cell: &GridPoint, mut commands: Commands) {
     commands.trigger(HitCellEvent {
         grid_point: current_cell.clone(),
+        damage: gun_damage.damage,
     });
 }
