@@ -12,7 +12,7 @@ pub(super) fn plugin(app: &mut App) {
 
 fn spawn_test_enemy(mut commands: Commands) {
     let info = SpawnEnemyAtGridPoint {
-        point: GridPoint::new(1, 1),
+        point: GridPoint::new(2, 1),
     };
 
     commands.trigger(info);

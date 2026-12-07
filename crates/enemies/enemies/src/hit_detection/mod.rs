@@ -18,6 +18,8 @@ fn detect_hit(
     {
         health.decrease(on.damage);
 
+        info!("Deal {} damage, new life: {}", on.damage, health.value);
+
         if health.is_alive() == false {
             commands.entity(hitted_entity).despawn();
         }

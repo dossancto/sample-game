@@ -20,8 +20,6 @@ fn handle_spawn_enemies(on: On<SpawnEnemyAtGridPoint>, mut commands: Commands) {
         Health::new(50.),
         Node {
             position_type: PositionType::Absolute,
-            top: px(12),
-            left: px(12),
             ..default()
         },
     ));
