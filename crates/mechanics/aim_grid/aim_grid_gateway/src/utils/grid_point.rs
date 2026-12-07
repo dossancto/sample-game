@@ -26,6 +26,13 @@ impl GridPoint {
         }
     }
 
+    pub fn add_mut(&mut self, other: &GridPoint, config: &GameCellGrid) {
+        let new = self.add(other, config);
+
+        self.x = new.x;
+        self.y = new.y;
+    }
+
     pub fn nearby_points(&self, config: &GameCellGrid) -> Vec<GridPoint> {
         let nearby = vec![
             self.add(&GridPoint::new(-1, 0), config),
